@@ -221,6 +221,7 @@ body.light-mode .extras-wrap .panel{background:linear-gradient(145deg,#fffaf0,#f
    <div class="playlist" id="playlist" aria-label="قائمة الأغاني">
     <button class="song-choice active" data-index="0"><span class="song-number">01</span><span class="song-choice-name">كان يا مكان</span><span class="song-choice-state">▶</span></button>
     <button class="song-choice" data-index="1"><span class="song-number">02</span><span class="song-choice-name">قال اية بيسالونى</span><span class="song-choice-state">▶</span></button>
+    <button class="song-choice" data-index="2"><span class="song-number">03</span><span class="song-choice-name">أغنية ثالثة</span><span class="song-choice-state">▶</span></button>
    </div>
    <audio id="audio"></audio>
    <div class="player">
@@ -268,10 +269,9 @@ body.light-mode .extras-wrap .panel{background:linear-gradient(145deg,#fffaf0,#f
 const particles=document.getElementById('particles');
 for(let i=0;i<32;i++){const p=document.createElement('span');p.className='particle';p.style.setProperty('--x',Math.random()*100+'%');p.style.setProperty('--dur',(9+Math.random()*13)+'s');p.style.setProperty('--delay',(-Math.random()*20)+'s');particles.appendChild(p)}
 const tracks=[
- {title:'الأغنية الأولى',artist:'اسم الفنان',cover:'assets/cover.jpg',url:''},
- {title:'الأغنية الثانية',artist:'اسم الفنان',cover:'assets/cover.jpg',url:''},
- {title:'الأغنية الثالثة',artist:'اسم الفنان',cover:'assets/cover.jpg',url:''},
- {title:'الأغنية الرابعة',artist:'اسم الفنان',cover:'assets/cover.jpg',url:''}
+ {title:'انا بعشقك',artist:'ميادة الحناوي',cover:'assets/cover.jpg',url:'https://alfrsantv.com/short/videos/Ana.Baashaak.mp3'},
+ {title:'قالوا ايه بيسألوني',artist:'وردة',cover:'assets/cover.jpg',url:'http://alfrsantv.com/short/videos/2al.Eh.Bys2lony.mp3'},
+ {title:'كان ياما كان',artist:'ميادة الحناوى',cover:'assets/cover.jpg',url:'https://alfrsantv.com/short/videos/Kan.Yama.Kan.mp3'}
 ];
 const audio=document.getElementById('audio'),play=document.getElementById('play'),seek=document.getElementById('seek'),time=document.getElementById('time'),visualizer=document.getElementById('visualizer');
 const fmt=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
@@ -334,8 +334,6 @@ document.getElementById('sharePage').addEventListener('click',async()=>{if(navig
 const guestForm=document.getElementById('guestForm'),guestMessages=document.getElementById('guestMessages');let savedGuests=[];try{savedGuests=JSON.parse(localStorage.getItem('dahi_guest_messages')||'[]')}catch(e){}function renderGuests(){guestMessages.innerHTML='';savedGuests.slice(-5).reverse().forEach(item=>{const box=document.createElement('div');box.className='guest-message';const name=document.createElement('b');name.textContent=item.name;const msg=document.createElement('p');msg.textContent=item.message;box.append(name,msg);guestMessages.appendChild(box)})}renderGuests();guestForm.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('guestName').value.trim(),message=document.getElementById('guestMessage').value.trim();if(!name||!message)return;savedGuests.push({name,message});savedGuests=savedGuests.slice(-30);localStorage.setItem('dahi_guest_messages',JSON.stringify(savedGuests));guestForm.reset();renderGuests();showToast('وصلت رسالتك، شكراً لك')});
 // تغيير الحالة من مجموعة عبارات جاهزة
 const statuses=['الحياة أجمل لما نعيشها براحة بال وابتسامة.','كل يوم فرصة لبداية أجمل.','الهدوء أسلوب حياة، والرضا سر السعادة.','اصنع لحظتك، ولا تنتظر الظروف المثالية.'];let statusIndex=0;document.getElementById('changeStatus').addEventListener('click',()=>{statusIndex=(statusIndex+1)%statuses.length;document.getElementById('statusText').textContent=statuses[statusIndex]});
-// الانتقال للأقسام من أزرار القائمة
-
 </script>
 </body>
 </html>
